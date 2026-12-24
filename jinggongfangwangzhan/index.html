@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精工坊网站_精工坊网站设计_精工坊网站官网</title>
+<meta name="description" content="精工坊网站是精工坊品牌官方网站，专注匠心工艺与定制设计，提供作品案例、工艺解析、定制流程与常见问题解答，呈现精工坊网站设计理念与服务实力。">
+<meta name="keywords" content="精工坊网站,精工坊网站设计,精工坊网站官网">
+<link rel="canonical" href="https://www.jinggongfang.example/">
+<meta property="og:title" content="精工坊网站_精工坊网站设计_精工坊网站官网">
+<meta property="og:description" content="精工坊网站是精工坊品牌官方网站，专注匠心工艺与定制设计，提供作品案例、工艺解析、定制流程与常见问题解答。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#134a47;
+  --brand-light:#d7ecea;
+  --accent:#d98a2b;
+  --accent-soft:#fbeedd;
+  --ink:#1b2530;
+  --ink-2:#43505c;
+  --line:#dde4e8;
+  --bg:#f4f7f8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,50,60,.08);
+  --shadow-hover:0 14px 38px rgba(20,50,60,.16);
+  --maxw:1180px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;letter-spacing:.2px;}
+h1{font-size:clamp(1.9rem,4.4vw,3.2rem);}
+h2{font-size:clamp(1.45rem,2.6vw,2.1rem);}
+h3{font-size:clamp(1.08rem,1.6vw,1.3rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto;}
+section{padding:clamp(3rem,7vw,5.6rem) 0;}
+.kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brand);background:var(--brand-light);padding:.35em .9em;border-radius:999px;margin-bottom:1rem;font-weight:600;
+}
+.lead{font-size:1.06rem;max-width:62ch;}
+
+/* ===== Header ===== */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--brand-dark);letter-spacing:.04em;}
+.logo .mark{
+  display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#2f9a92);color:#fff;font-size:.9rem;font-weight:800;
+}
+nav.menu ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;}
+nav.menu a{
+  display:block;padding:.5rem .85rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);font-weight:500;
+  transition:background .22s,color .22s;
+}
+nav.menu a:hover{background:var(--brand-light);color:var(--brand-dark);}
+nav.menu a[aria-current="true"]{background:var(--brand);color:#fff;}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .8rem;font-size:.9rem;cursor:pointer;font-weight:600;
+}
+@media (max-width:860px){
+  .nav-toggle{display:block;}
+  nav.menu{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.5rem 4%;
+  }
+  nav.menu.open{display:block;}
+  nav.menu ul{flex-direction:column;gap:.15rem;}
+  nav.menu a{padding:.75rem .8rem;}
+}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;color:#eef7f6;overflow:hidden;
+  background:linear-gradient(120deg,#0f3d3a 0%,#1f6f6b 52%,#2b8b83 100%);
+  padding:clamp(3.4rem,9vw,6.8rem) 0 clamp(3rem,8vw,5.4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(217,138,43,.35),transparent 42%),
+    radial-gradient(circle at 12% 88%,rgba(255,255,255,.12),transparent 46%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+@media (max-width:900px){ .hero .wrap{grid-template-columns:1fr;} }
+.hero h1{color:#fff;margin-bottom:.5em;}
+.hero p{color:#cfe6e3;font-size:1.06rem;}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:.3em .9em;border-radius:999px;font-size:.8rem;letter-spacing:.1em;margin-bottom:1.2rem;}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.78rem 1.4rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#1b1305;}
+.btn-primary:hover{background:#e79a3e;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22);color:#1b1305;}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px);}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;max-width:520px;}
+.stats div{border-left:2px solid rgba(255,255,255,.35);padding-left:.85rem;}
+.stats b{display:block;font-size:1.5rem;color:#fff;}
+.stats span{font-size:.82rem;color:#b9d7d3;}
+
+/* ===== Section generic ===== */
+.sec-head{max-width:70ch;margin-bottom:2.2rem;}
+.sec-head p{margin-bottom:0;}
+
+/* ===== Cards / Grid ===== */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media (max-width:1024px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:640px){ .grid-4,.grid-3,.grid-2{grid-template-columns:1fr;} }
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c6dcd9;}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--brand-light);}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card .body{padding:1.15rem 1.25rem 1.35rem;display:flex;flex-direction:column;flex:1;}
+.card h3{margin-bottom:.4em;}
+.card p{font-size:.93rem;margin-bottom:1em;}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.82rem;color:#6b7a86;margin-top:auto;}
+.tagline{display:inline-block;background:var(--accent-soft);color:#8a5312;font-size:.75rem;padding:.15em .7em;border-radius:999px;font-weight:600;margin-bottom:.6em;}
+
+/* ===== Craft list ===== */
+.craft-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+@media (max-width:640px){ .craft-list{grid-template-columns:1fr;} }
+.craft-list li{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;
+  display:flex;gap:.9rem;transition:border-color .25s,background .25s;
+}
+.craft-list li:hover{border-color:var(--brand);background:#fafdfc;}
+.craft-list .num{
+  flex:0 0 auto;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:.9rem;
+}
+.craft-list h3{margin:.1em 0 .3em;font-size:1.02rem;}
+.craft-list p{font-size:.9rem;margin:0;}
+
+/* ===== Filter + search ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem;}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.45rem 1rem;font-size:.86rem;cursor:pointer;font-weight:500;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{position:relative;flex:1 1 220px;max-width:320px;}
+.search-box input{
+  width:100%;padding:.6rem 2.4rem .6rem 1rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#93a2ad;}
+.search-box .ico{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:#93a2ad;font-size:.9rem;pointer-events:none;}
+.empty-hint{
+  display:none;text-align:center;color:#6b7a86;background:#fff;border:1px dashed var(--line);
+  border-radius:12px;padding:2.2rem 1rem;font-size:.95rem;
+}
+.empty-hint.show{display:block;}
+
+/* ===== Process timeline ===== */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step;}
+@media (max-width:1024px){ .timeline{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .timeline{grid-template-columns:1fr;} }
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:2rem;font-weight:800;color:var(--brand-light);line-height:1;display:block;margin-bottom:.4rem;
+}
+.step h3{font-size:1.05rem;}
+.step p{font-size:.9rem;margin:0;}
+
+/* ===== Reviews ===== */
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;display:flex;flex-direction:column;}
+.stars{color:#d98a2b;letter-spacing:.12em;font-size:.95rem;margin-bottom:.5rem;}
+.review blockquote{margin:0 0 .9rem;font-size:.94rem;color:var(--ink-2);}
+.review .who{display:flex;align-items:center;gap:.7rem;margin-top:auto;}
+.avatar{width:2.4rem;height:2.4rem;border-radius:50%;object-fit:cover;background:var(--brand-light);}
+.who strong{display:block;font-size:.9rem;color:var(--ink);}
+.who span{font-size:.78rem;color:#7b8a95;}
+.review-actions{display:flex;gap:.6rem;margin-top:.9rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  font-size:.8rem;cursor:pointer;color:var(--ink-2);transition:all .2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.icon-btn.liked{border-color:var(--accent);color:#a2600f;background:var(--accent-soft);}
+.icon-btn.saved{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light);}
+
+/* ===== FAQ ===== */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.85rem;overflow:hidden;}
+.faq-item h3{margin:0;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:600;
+  color:var(--ink);padding:1.05rem 3rem 1.05rem 1.2rem;cursor:pointer;position:relative;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);
+  font-size:1.3rem;color:var(--brand);transition:transform .28s;
+}
+.faq-item.open .faq-q::after{content:"–";}
+.faq-q:hover{color:var(--brand-dark);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;}
+.faq-a p{padding:0 1.3rem 1.1rem;margin:0;font-size:.93rem;}
+
+/* ===== CTA ===== */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#eaf5f4;border-radius:22px;
+  padding:clamp(2rem,5vw,3.4rem);text-align:center;position:relative;overflow:hidden;
+}
+.cta::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(217,138,43,.22);right:-90px;top:-110px;}
+.cta h2{color:#fff;position:relative;}
+.cta p{color:#cfe6e3;max-width:56ch;margin-inline:auto;position:relative;}
+.cta .btns{justify-content:center;position:relative;}
+
+/* ===== Footer ===== */
+footer.site{background:#122a2f;color:#c3d6d8;padding:3.2rem 0 1.6rem;margin-top:1rem;}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.9rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+@media (max-width:780px){ .foot-grid{grid-template-columns:1fr;} }
+footer.site a{color:#9fb8bb;font-size:.9rem;}
+footer.site a:hover{color:#fff;}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;}
+footer.site p{color:#9fb8bb;font-size:.9rem;}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.82rem;color:#7f9a9e;}
+
+/* ===== Floating ===== */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.3rem;z-index:70;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);
+  display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#toTop:hover{background:var(--brand-dark);}
+#toast{
+  position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,14px);z-index:90;
+  background:#12343a;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:all .28s;white-space:nowrap;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"精工坊网站",
+  "url":"https://www.jinggongfang.example/",
+  "logo":"https://www.jinggongfang.example/logo.png",
+  "description":"精工坊网站是精工坊品牌官方网站，展示匠心工艺、定制设计与作品案例，提供工艺解析、定制流程与常见问题解答。",
+  "foundingDate":"2012",
+  "address":{"@type":"PostalAddress","addressCountry":"CN","addressLocality":"杭州","streetAddress":"工艺创意园 6 栋"},
+  "contactPoint":{"@type":"ContactPoint","contactType":"客户服务","email":"hello@jinggongfang.example","availableLanguage":"zh-CN"},
+  "sameAs":["https://weibo.example/jinggongfang","https://mp.weixin.example/jinggongfang"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"精工坊网站",
+  "url":"https://www.jinggongfang.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.jinggongfang.example/?s={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="精工坊网站 首页">
+      <span class="mark" aria-hidden="true">精</span>
+      <span>精工坊网站</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainMenu">☰ 菜单</button>
+    <nav class="menu" id="mainMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌主张</a></li>
+        <li><a href="#cases">作品案例</a></li>
+        <li><a href="#craft">工艺解析</a></li>
+        <li><a href="#process">定制流程</a></li>
+        <li><a href="#voices">用户评价</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系定制</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="tag">匠心制造 · 精工定制</span>
+        <h1 id="hero-title">精工坊网站：把手上那点较真，做成一门可被检验的手艺</h1>
+        <p>精工坊网站是精工坊的官方门户，这里记录每一件作品从选料、开料、打磨到成型的完整过程。我们相信，好的工艺不靠形容词堆砌，而靠可追溯的工序、可复现的质感与可长期使用的寿命来证明。</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#cases">查看作品案例</a>
+          <a class="btn btn-ghost" href="#process">了解定制流程</a>
+        </div>
+        <div class="stats" aria-label="精工坊关键数据">
+          <div><b>14 年</b><span>专注精工制造</span></div>
+          <div><b>2,300+</b><span>完成定制作品</span></div>
+          <div><b>96%</b><span>客户复购与转介</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1100&q=80" alt="精工坊匠人在工作台前手工打磨金属零件" width="1100" height="760" loading="eager" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Brand</span>
+        <h2 id="about-title">精工坊网站所坚持的三件事</h2>
+        <p class="lead">精工坊始于 2012 年，起初只是一间承接小批量零件加工的工作间，后来逐步转向面向个人与品牌客户的精工定制品。精工坊网站的建立，是为了让工艺过程本身成为可以被查阅、被讨论的对象。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80" alt="精工坊工坊内整齐陈列的手工工具与量具" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">选料</span>
+            <h3>材料只讲出处，不讲玄学</h3>
+            <p>每一批钢材、木料与黄铜都会留下编号与进货记录。精工坊网站公开的不只是成品照片，还包括材料批次与硬度检测结论，让使用者知道手上的东西来自哪里。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1516216628859-9bccecab13ca?auto=format&fit=crop&w=900&q=80" alt="精工坊车间中正在进行精密打磨的金属工件" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">工序</span>
+            <h3>每一步都有可复核的标准</h3>
+            <p>从粗坯到精磨，共设 9 道主要工序，每道工序都有对应的公差范围与自检记录。精工坊网站把这份工序表放在明面上，因为它决定了作品交付后的手感与耐用度。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1487514263683-2f6b8b03e63f?auto=format&fit=crop&w=900&q=80" alt="精工坊成品陈列架上摆放的精致金属器具" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">交付</span>
+            <h3>交付之后，服务才刚开始</h3>
+            <p>精工坊提供长期维护与翻新服务。使用中出现磨损、松动或外观老化，都可以寄回工坊处理。精工坊网站设有专门的维护说明，方便老客户随时查阅。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases + filter -->
+  <section id="cases" aria-labelledby="cases-title" style="background:#eef4f5;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Works</span>
+        <h2 id="cases-title">精工坊网站作品案例库</h2>
+        <p class="lead">以下案例按品类分类，可按标签筛选，也可直接输入关键词检索。每个案例都对应一份真实的工艺档案，包含材料、工序与工期信息。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="案例标签筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="metal">金属器具</button>
+          <button class="chip" data-cat="wood">木质器物</button>
+          <button class="chip" data-cat="leather">皮革配件</button>
+          <button class="chip" data-cat="gift">礼盒定制</button>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="searchInput">搜索作品案例</label>
+          <input id="searchInput" type="search" placeholder="搜索案例，如 手柄、礼盒…" autocomplete="off">
+          <span class="ico" aria-hidden="true">🔍</span>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="caseGrid">
+        <article class="card" data-cat="metal" data-title="黄铜钢笔 金属器具">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1583485088034-697b5bc36b92?auto=format&fit=crop&w=900&q=80" alt="精工坊黄铜钢笔成品，笔身经手工拉丝处理" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">金属器具</span>
+            <h3>黄铜钢笔 · 拉丝版本</h3>
+            <p>选用 H59 黄铜棒料，车削后经四道目数递进的手工拉丝，形成方向一致的细密纹路。整笔重心偏后，长时间书写不易疲劳。</p>
+            <div class="meta"><span>工期：12 个工作日</span><span>编号 JGF-2317</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="wood" data-title="胡桃木茶则 木质器物">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80" alt="精工坊胡桃木茶则，表面采用天然木蜡油处理" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">木质器物</span>
+            <h3>胡桃木茶则 · 素面款</h3>
+            <p>取整料挖槽，保留木纹自然走向，边缘做 2 毫米圆角过渡。表面仅用木蜡油两遍，不做漆面封闭，让木材保持呼吸感。</p>
+            <div class="meta"><span>工期：8 个工作日</span><span>编号 JGF-2209</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="leather" data-title="植鞣皮卡包 皮革配件">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1473188588951-666fce8e7c68?auto=format&fit=crop&w=900&q=80" alt="精工坊植鞣皮革卡包，边缘经手工打磨封边" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">皮革配件</span>
+            <h3>植鞣皮卡包 · 手缝款</h3>
+            <p>意大利植鞣革，厚度 1.8 毫米，采用马鞍针双线手缝。边缘经过四道打磨封边，随时间推移会形成漂亮的包浆色。</p>
+            <div class="meta"><span>工期：6 个工作日</span><span>编号 JGF-2186</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="gift" data-title="年度礼盒 礼盒定制">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=80" alt="精工坊木质礼盒内衬，放置定制金属铭牌" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">礼盒定制</span>
+            <h3>年度礼盒 · 木盒内衬</h3>
+            <p>为品牌客户定制的年度纪念礼盒，外层为榉木贴面，内衬用植绒布手工裱糊，附赠刻字金属铭牌，适合长期收藏。</p>
+            <div class="meta"><span>工期：18 个工作日</span><span>编号 JGF-2301</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="metal" data-title="钢制手柄 金属器具">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80" alt="精工坊钢制工具手柄，表面喷砂后做防锈处理" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">金属器具</span>
+            <h3>钢制手柄 · 喷砂款</h3>
+            <p>以 304 不锈钢为基材，喷砂形成细腻哑光面，握持时不易打滑。内部做减重处理，整件重量控制在 180 克以内。</p>
+            <div class="meta"><span>工期：9 个工作日</span><span>编号 JGF-2342</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="wood" data-title="榉木托盘 木质器物">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=900&q=80" alt="精工坊榉木托盘，手工榫卯拼接的边缘细节" width="900" height="560" loading="lazy" decoding="async"></div>
+          <div class="body">
+            <span class="tagline">木质器物</span>
+            <h3>榉木托盘 · 榫卯拼接</h3>
+            <p>整块榉木开料后手工开榫，不用一枚钉子完成拼接。底部做浅浮雕防滑纹，便于端持与清洁。</p>
+            <div class="meta"><span>工期：10 个工作日</span><span>编号 JGF-2268</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-hint" id="emptyHint">没有找到匹配的案例，试试换个关键词，或点击“全部”查看所有作品。</p>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section id="craft" aria-labelledby="craft-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Craft</span>
+        <h2 id="craft-title">精工坊网站工艺解析：一件作品要走完的九道关</h2>
+        <p class="lead">精工坊把工序拆得比较细，是为了让每个环节都能被检查。下面六道是客户最关心的关键工序，也是精工坊网站在案例档案中会重点标注的部分。</p>
+      </div>
+      <ul class="craft-list">
+        <li><span class="num" aria-hidden="true">01</span><div><h3>选料与检验</h3><p>核对批次编号、测量硬度与含水率，剔除内部有裂纹或夹层的原料，记录存档。</p></div></li>
+        <li><span class="num" aria-hidden="true">02</span><div><h3>开料与整形</h3><p>按图纸预留加工余量，先粗后精，避免后续工序因应力释放产生变形。</p></div></li>
+        <li><span class="num" aria-hidden="true">03</span><div><h3>精密加工</h3><p>车、铣、刨、钻等加工在恒温车间内进行，关键尺寸使用数显量具复核。</p></div></li>
+        <li><span class="num" aria-hidden="true">04</span><div><h3>手工打磨</h3><p>从 240 目到 2000 目逐级打磨，去除刀痕与毛刺，手感以“不挂手”为准。</p></div></li>
+        <li><span class="num" aria-hidden="true">05</span><div><h3>表面处理</h3><p>按材质选择拉丝、喷砂、木蜡油或封边处理，不采用会掩盖材料本色的重度涂装。</p></div></li>
+        <li><span class="num" aria-hidden="true">06</span><div><h3>组装与终检</h3><p>装配完成后逐件检查，确认开合顺畅、配合到位，并在档案中留存检测照片。</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="process-title" style="background:#eef4f5;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Process</span>
+        <h2 id="process-title">定制流程，四步走完</h2>
+        <p class="lead">精工坊的定制流程尽量简单透明，从沟通到交付，每一步都有明确的确认节点，避免返工与误解。</p>
+      </div>
+      <div class="timeline">
+        <article class="step">
+          <h3>需求沟通</h3>
+          <p>说明用途、尺寸、材质偏好与预算范围，工坊会给出可行性与工期评估，一般 1–2 个工作日内回复。</p>
+        </article>
+        <article class="step">
+          <h3>方案确认</h3>
+          <p>提供草图或渲染图，确认关键尺寸与细节处理方式，双方签字确认后进入排期。</p>
+        </article>
+        <article class="step">
+          <h3>制作与抽检</h3>
+          <p>制作过程中会在关键节点拍摄进度照片，客户可随时了解工序进展，重要尺寸会二次复核。</p>
+        </article>
+        <article class="step">
+          <h3>交付与维护</h3>
+          <p>成品检验合格后打包发出，随件附带保养说明与维护卡，后续翻新服务按年度开放申请。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section id="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Voices</span>
+        <h2 id="voices-title">来自精工坊网站用户的声音</h2>
+        <p class="lead">这些评价来自完成交付的客户，评价可以点赞，也可以收藏留存。我们保留了不同声音，包括建设性的意见。</p>
+      </div>
+      <div class="grid grid-3">
+
+        <article class="review">
+          <div class="stars" aria-label="评分 5 分">★★★★★</div>
+          <blockquote>“定制了一支黄铜钢笔送给父亲，笔身拉丝的纹路很细，握在手里有分量但不压手。工坊在开工前还特意确认了刻字位置，很细致。”</blockquote>
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="用户 林先生 的头像" width="60" height="60" loading="lazy">
+            <div><strong>林先生</strong><span>金属器具定制</span></div>
+          </div>
+          <div class="review-actions">
+            <button class="icon-btn like-btn" data-count="28">👍 有用 <span>28</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="stars" aria-label="评分 5 分">★★★★★</div>
+          <blockquote>“胡桃木茶则用了大半年，木纹越看越顺眼，边缘圆角处理得很舒服。中途问过保养的事，对方给了很具体的上油建议，不是敷衍了事。”</blockquote>
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="用户 苏女士 的头像" width="60" height="60" loading="lazy">
+            <div><strong>苏女士</strong><span>木质器物定制</span></div>
+          </div>
+          <div class="review-actions">
+            <button class="icon-btn like-btn" data-count="19">👍 有用 <span>19</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="stars" aria-label="评分 4 分">★★★★☆</div>
+          <blockquote>“礼盒整体质感不错，木盒内衬的裱糊很平整。唯一想提的是工期比最初预估多了三天，希望后续排期沟通能更提前一些。”</blockquote>
+          <div class="who">
+            <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="用户 周先生 的头像" width="60" height="60" loading="lazy">
+            <div><strong>周先生</strong><span>礼盒定制</span></div>
+          </div>
+          <div class="review-actions">
+            <button class="icon-btn like-btn" data-count="12">👍 有用 <span>12</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title" style="background:#eef4f5;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">常见问题解答</h2>
+        <p class="lead">以下问题来自精工坊网站访客与客户的真实咨询，点击标题即可展开查看回答。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">精工坊的最短定制工期是多久？</button></h3>
+          <div class="faq-a"><p>简单款式的皮革配件与小型金属件，工期通常在 6–9 个工作日；木质器物约 8–12 个工作日；涉及多件组合或礼盒类项目，一般为 15–20 个工作日。具体以确认方案后的排期表为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">可以指定材料品牌或提供自己的原料吗？</button></h3>
+          <div class="faq-a"><p>可以。精工坊支持客户自带材料加工，但需要在开工前完成检验，确认材质与内部状况适合加工。若客户自带材料存在隐性裂纹或夹层，工坊会提前告知风险并记录在档。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">作品出现磨损或松动如何维护？</button></h3>
+          <div class="faq-a"><p>交付后一年内提供免费基础维护，包括紧固、清洁与局部打磨；两年内提供成本价翻新服务。木质器物建议每 6 个月上一次木蜡油，金属件可使用中性清洁剂擦洗后晾干。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">精工坊网站上的案例能直接下单复制吗？</button></h3>
+          <div class="faq-a"><p>案例可作参考，但因材料批次与手工加工差异，同一编号的作品会有细微出入。我们希望每件作品都按实际需求重新确认尺寸与细节，因此建议通过联系表单提交具体需求。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false">是否支持小批量与企业礼品定制？</button></h3>
+          <div class="faq-a"><p>支持。精工坊承接 20 件以上的小批量定制，可统一铭牌、包装与交付时间。批量项目会单独安排生产档期，并提供一次样品确认环节。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="contact-title">把你的想法，交给精工坊的手</h2>
+        <p>无论是单件作品还是小批量定制，只要你说清用途与期望，精工坊都会给出一份含材料、工序与工期的可行方案。精工坊网站的联系入口全天开放。</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="mailto:hello@jinggongfang.example">发送需求邮件</a>
+          <button class="btn btn-ghost" id="copyLinkBtn" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>精工坊网站</h3>
+        <p>精工坊品牌官方网站，专注精工定制与工艺记录。我们相信，认真做出来的东西，经得起时间与目光的双重检验。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">品牌主张</a></li>
+          <li><a href="#cases">作品案例</a></li>
+          <li><a href="#craft">工艺解析</a></li>
+          <li><a href="#process">定制流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li><a href="mailto:hello@jinggongfang.example">hello@jinggongfang.example</a></li>
+          <li>周一至周六 9:00–18:00</li>
+          <li>工艺创意园 6 栋 2 层</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 精工坊网站 · 保留所有权利</span>
+      <span>精工坊网站设计 · 匠心工艺 · 定制服务</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ---------- 移动端导航折叠 ---------- */
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mainMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 860){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 110, cur = null;
+    sections.forEach(function(s){ if(s.offsetTop <= pos) cur = s; });
+    links.forEach(function(a){
+      var on = cur && a.getAttribute('href') === '#' + cur.id;
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* ---------- 案例筛选 + 搜索 ---------- */
+  var chips = document.querySelectorAll('#filters .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseGrid .card'));
+  var search = document.getElementById('searchInput');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = search.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyHint.classList.toggle('show', shown === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      panel.style.maxHeight = isOpen ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+  window.addEventListener('resize', function(){
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(function(p){
+      p.style.maxHeight = p.scrollHeight + 'px';
+    });
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      btn.firstChild.nodeValue = liked ? '👍 已赞 ' : '👍 有用 ';
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('页面链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
